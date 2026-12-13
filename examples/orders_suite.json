@@ -1,0 +1,12 @@
+{
+  "dataset": "orders_sample",
+  "rules": [
+    {"rule": "min_rows", "minimum": 100},
+    {"rule": "not_null", "column": "order_id"},
+    {"rule": "unique", "column": "order_id"},
+    {"rule": "in_set", "column": "status", "allowed": ["completed", "cancelled", "pending"]},
+    {"rule": "in_range", "column": "amount", "min": 0, "max": 10000},
+    {"rule": "matches", "column": "customer_email", "pattern": "[^@\\s]+@[^@\\s]+\\.[^@\\s]+", "severity": "warn"},
+    {"rule": "fresh", "column": "created_at", "max_age_days": 7, "as_of": "2025-12-31T00:00:00"}
+  ]
+}
